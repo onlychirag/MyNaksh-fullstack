@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyNaksh - Your Personal Vedic Astrology Guide, Completely Free</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="brand-text">MyNaksh</span>
+            </div>
+            <div class="nav-menu">
+                <div class="nav-links auth-hidden">
+                    <a href="#" class="nav-link" onclick="showPage('home')">Home</a>
+                    <a href="#" class="nav-link" onclick="showPage('dashboard')">Dashboard</a>
+                    <a href="#" class="nav-link" onclick="showPage('compatibility')">Compatibility</a>
+                    <a href="#" class="nav-link" onclick="showPage('lucky')">Lucky Numbers</a>
+                    <a href="#" class="nav-link" onclick="showPage('profile')">Profile</a>
+                </div>
+                <div class="nav-actions">
+                    <button class="nav-btn auth-visible" onclick="showAuthModal('login')">Sign In</button>
+                    <button class="nav-btn primary auth-visible" onclick="showAuthModal('signup')">Get Started</button>
+                    <div class="user-menu auth-hidden">
+                        <span class="user-name" id="navUserName">User</span>
+                        <button class="nav-btn" onclick="logout()">Sign Out</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <section id="home" class="page active">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="hero-container">
+                <h1 class="hero-title">Your Personal Vedic Astrology Guide</h1>
+                <p class="hero-subtitle">Get personalized daily horoscope, zodiac compatibility, lucky numbers, and auspicious timing - completely free</p>
+                <div class="hero-cta">
+                    <button class="btn btn-primary btn-large" onclick="showAuthModal('signup')">Get Your Personal Horoscope</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="features-section">
+            <div class="container">
+                <h2 class="section-title">Everything You Need for Your Astrological Journey</h2>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🌟</div>
+                        <h3 class="feature-title">Personalized Daily Horoscope</h3>
+                        <p class="feature-description">Get accurate horoscope readings based on your unique birth chart, not just your zodiac sign.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">💕</div>
+                        <h3 class="feature-title">Zodiac Compatibility</h3>
+                        <p class="feature-description">Discover compatibility with friends, partners, and colleagues using authentic Vedic astrology analysis.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">🍀</div>
+                        <h3 class="feature-title">Lucky Numbers & Colors</h3>
+                        <p class="feature-description">Get personalized lucky elements for each day based on your zodiac sign and cosmic alignments.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">📅</div>
+                        <h3 class="feature-title">Auspicious Timing</h3>
+                        <p class="feature-description">Find the perfect timing for important decisions, travels, and new beginnings.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3 class="feature-title">Life Analysis</h3>
+                        <p class="feature-description">Understand your past patterns and present phases through detailed astrological insights.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">📱</div>
+                        <h3 class="feature-title">Complete Platform</h3>
+                        <p class="feature-description">Access all features through our clean, modern interface designed for daily use.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>Ready to Discover Your Cosmic Journey?</h2>
+                    <p>Join thousands of users who trust MyNaksh for accurate Vedic astrology insights</p>
+                    <button class="btn btn-primary btn-large" onclick="showAuthModal('signup')">Start Your Free Journey</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Page -->
+    <section id="dashboard" class="page">
+        <div class="dashboard-container">
+            <div class="dashboard-header">
+                <h1 id="dashboardWelcome">Your Personal Dashboard</h1>
+                <p id="dashboardSubtitle">Your personalized Vedic astrology insights for today</p>
+            </div>
+            
+            <div class="dashboard-grid">
+                <div class="dashboard-card main">
+                    <h2 class="card-title">Your Daily Horoscope</h2>
+                    <div id="todayHoroscope" class="horoscope-content">
+                        <div class="loading">Loading your personalized horoscope...</div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <h2 class="card-title">Today's Lucky Elements</h2>
+                    <div id="todayLucky" class="lucky-content">
+                        <div class="loading">Loading lucky numbers...</div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <h2 class="card-title">Quick Actions</h2>
+                    <div class="quick-actions">
+                        <button class="btn btn-outline" onclick="showPage('compatibility')">Check Compatibility</button>
+                        <button class="btn btn-outline" onclick="showPage('lucky')">Lucky Numbers</button>
+                        <button class="btn btn-outline" onclick="showPage('profile')">View Profile</button>
+                        <button class="btn btn-outline" onclick="showPage('history')">View History</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Compatibility Page -->
+    <section id="compatibility" class="page">
+        <div class="compatibility-container">
+            <div class="compatibility-header">
+                <h1>Zodiac Compatibility</h1>
+                <p>Discover how compatible you are with others based on Vedic astrology</p>
+            </div>
+            
+            <div class="compatibility-form">
+                <h3>Check Compatibility</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>First Zodiac Sign:</label>
+                        <select id="zodiac1">
+                            <option value="">Select Zodiac Sign</option>
+                            <option value="Aries">Aries (Mesha)</option>
+                            <option value="Taurus">Taurus (Vrishabha)</option>
+                            <option value="Gemini">Gemini (Mithuna)</option>
+                            <option value="Cancer">Cancer (Karka)</option>
+                            <option value="Leo">Leo (Simha)</option>
+                            <option value="Virgo">Virgo (Kanya)</option>
+                            <option value="Libra">Libra (Tula)</option>
+                            <option value="Scorpio">Scorpio (Vrishchika)</option>
+                            <option value="Sagittarius">Sagittarius (Dhanus)</option>
+                            <option value="Capricorn">Capricorn (Makara)</option>
+                            <option value="Aquarius">Aquarius (Kumbha)</option>
+                            <option value="Pisces">Pisces (Meena)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Second Zodiac Sign:</label>
+                        <select id="zodiac2">
+                            <option value="">Select Zodiac Sign</option>
+                            <option value="Aries">Aries (Mesha)</option>
+                            <option value="Taurus">Taurus (Vrishabha)</option>
+                            <option value="Gemini">Gemini (Mithuna)</option>
+                            <option value="Cancer">Cancer (Karka)</option>
+                            <option value="Leo">Leo (Simha)</option>
+                            <option value="Virgo">Virgo (Kanya)</option>
+                            <option value="Libra">Libra (Tula)</option>
+                            <option value="Scorpio">Scorpio (Vrishchika)</option>
+                            <option value="Sagittarius">Sagittarius (Dhanus)</option>
+                            <option value="Capricorn">Capricorn (Makara)</option>
+                            <option value="Aquarius">Aquarius (Kumbha)</option>
+                            <option value="Pisces">Pisces (Meena)</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-large" onclick="checkCompatibility()">Check Compatibility</button>
+            </div>
+            
+            <div id="compatibilityResult" class="compatibility-result">
+                <!-- Results will appear here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Lucky Numbers Page -->
+    <section id="lucky" class="page">
+        <div class="lucky-container">
+            <div class="lucky-header">
+                <h1>Your Lucky Elements</h1>
+                <p>Personalized lucky numbers, colors, and guidance for today</p>
+            </div>
+            
+            <div id="luckyElements" class="lucky-content">
+                <div class="loading">Loading your lucky elements...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Profile Page -->
+    <section id="profile" class="page">
+        <div class="profile-container">
+            <div class="profile-header">
+                <h1>Your Vedic Profile</h1>
+                <p>Your complete astrological profile and account information</p>
+            </div>
+            
+            <div class="profile-grid">
+                <div class="profile-card">
+                    <h3>Basic Information</h3>
+                    <div id="profileBasic" class="profile-content">
+                        <div class="loading">Loading profile...</div>
+                    </div>
+                </div>
+                
+                <div class="profile-card">
+                    <h3>Zodiac Information</h3>
+                    <div id="profileZodiac" class="profile-content">
+                        <div class="loading">Loading zodiac info...</div>
+                    </div>
+                </div>
+                
+                <div class="profile-card">
+                    <h3>Account Statistics</h3>
+                    <div id="profileStats" class="profile-content">
+                        <div class="loading">Loading statistics...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- History Page -->
+    <section id="history" class="page">
+        <div class="history-container">
+            <div class="history-header">
+                <h1>Your Horoscope History</h1>
+                <p>Review your past readings and track patterns in your life</p>
+            </div>
+            
+            <div class="history-controls">
+                <button class="btn btn-outline" onclick="loadHistory(7)">Last 7 Days</button>
+                <button class="btn btn-outline" onclick="loadHistory(14)">Last 14 Days</button>
+                <button class="btn btn-outline" onclick="loadHistory(30)">Last 30 Days</button>
+            </div>
+            
+            <div id="horoscopeHistory" class="history-list">
+                <div class="loading">Loading horoscope history...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Authentication Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAuthModal()">&times;</span>
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" onclick="switchAuthTab('login')">Sign In</button>
+                    <button class="auth-tab" onclick="switchAuthTab('signup')">Get Started</button>
+                </div>
+                
+                <div id="loginForm" class="auth-form active">
+                    <h3>Welcome Back</h3>
+                    <form onsubmit="handleLogin(event)">
+                        <div class="input-group">
+                            <input type="email" id="loginEmail" placeholder="Email address" required>
+                        </div>
+                        <div class="input-group">
+                            <input type="password" id="loginPassword" placeholder="Password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+                    </form>
+                </div>
+                
+                <div id="signupForm" class="auth-form">
+                    <h3>Get Your Personal Horoscope</h3>
+                    <form onsubmit="handleSignup(event)">
+                        <div class="input-group">
+                            <input type="text" id="signupName" placeholder="Full name" required>
+                        </div>
+                        <div class="input-group">
+                            <input type="email" id="signupEmail" placeholder="Email address" required>
+                        </div>
+                        <div class="input-group">
+                            <input type="password" id="signupPassword" placeholder="Create password" required>
+                        </div>
+                        <div class="input-group">
+                            <input type="date" id="signupBirthdate" required>
+                            <small>We need your birth date to calculate your accurate Vedic chart</small>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Get Started</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
